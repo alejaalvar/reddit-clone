@@ -25,6 +25,7 @@ export default function NavBar() {
       <div className="navbar-end gap-2">
         {status === 'authed' && (
           <>
+            <Link to="/submit" className="btn btn-primary btn-sm">Create post</Link>
             <span className="font-medium">{`u/${user.username}`}</span>
             <button type="button" className="btn btn-ghost btn-sm" onClick={logout}>
               Log out
