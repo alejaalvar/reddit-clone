@@ -9,6 +9,7 @@ import AppLayout from './components/AppLayout.jsx';
 import GuestOnly from './components/GuestOnly.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
 function Home() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<SignupPage />} />
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
