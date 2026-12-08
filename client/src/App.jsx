@@ -14,6 +14,7 @@ import CreatePostPage from './pages/CreatePostPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
 /**
  * Every route sits inside AppLayout, so every page gets the NavBar.
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<SignupPage />} />
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
         <Route element={<RequireAuth />}>
           <Route path="/submit" element={<CreatePostPage />} />
           <Route path="/r/:name/submit" element={<CreatePostPage />} />
