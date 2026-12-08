@@ -12,8 +12,13 @@ import userEvent from '@testing-library/user-event';
 import renderWithProviders from '../test/renderWithProviders.jsx';
 import App from '../App.jsx';
 import * as authApi from '../api/auth.js';
+import * as postsApi from '../api/posts.js';
+import * as communitiesApi from '../api/communities.js';
 
 vi.mock('../api/auth.js');
+// The home page and the sidebar load data, so these are mocked too
+vi.mock('../api/posts.js');
+vi.mock('../api/communities.js');
 
 const max = {
   _id: '6741f2c9a8b3e1d2f4c5a6b7', username: 'max', email: 'max@example.com', createdAt: '2026-11-20T10:00:00.000Z',
@@ -22,6 +27,8 @@ const max = {
 describe('SignupPage', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    postsApi.getPosts.mockResolvedValue({ posts: [], page: 1, hasMore: false });
+    communitiesApi.getCommunities.mockResolvedValue({ communities: [], page: 1, hasMore: false });
   });
 
   it('shows a titled sign up form with a link to log in instead', async () => {
@@ -44,7 +51,7 @@ describe('SignupPage', () => {
     await userEvent.type(screen.getByLabelText('Confirm password'), 'hunter22!');
     await userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
 
-    expect(await screen.findByRole('heading', { name: 'Reddit clone' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
     expect(within(screen.getByRole('navigation')).getByText('u/max')).toBeInTheDocument();
     expect(localStorage.getItem('token')).toBe('new.jwt.token');
   });
