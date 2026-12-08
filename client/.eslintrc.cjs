@@ -26,6 +26,8 @@ module.exports = {
     // flags packages like vite and react-router. Check only our own relative
     // imports; Vite already fails the build if a package import is wrong.
     'import/no-unresolved': ['error', { ignore: ['^[^./]'] }],
+    // _id is MongoDB's field name; we can't rename it (same as the backend)
+    'no-underscore-dangle': ['error', { allow: ['_id'] }],
     // React 17+ JSX transform: no need to import React in every file
     'react/react-in-jsx-scope': 'off',
     'react/jsx-uses-react': 'off',
@@ -38,7 +40,10 @@ module.exports = {
       // Test files and test helpers may import devDependencies (Vitest, Testing Library)
       files: ['src/test/**', '**/*.test.{js,jsx}'],
       rules: {
-        'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
+        'import/no-extraneous-dependencies': [
+          'error',
+          { devDependencies: true },
+        ],
       },
     },
   ],
