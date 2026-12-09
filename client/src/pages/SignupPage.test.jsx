@@ -52,7 +52,8 @@ describe('SignupPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Sign up' }));
 
     expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
-    expect(within(screen.getByRole('navigation')).getByText('u/max')).toBeInTheDocument();
+    // The nav has two copies of the account links (CSS shows one); check the inline row
+    expect(within(screen.getByRole('group', { name: 'Account' })).getByText('u/max')).toBeInTheDocument();
     expect(localStorage.getItem('token')).toBe('new.jwt.token');
   });
 });

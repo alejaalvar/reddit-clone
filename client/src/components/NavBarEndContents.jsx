@@ -46,7 +46,7 @@ export default function NavBarEndContents({ asMenu = false }) {
           </li>
           <li>
             <Link to="/register" onClick={closeDropdown}>
-              Signup
+              Sign up
             </Link>
           </li>
         </>
@@ -59,7 +59,7 @@ export default function NavBarEndContents({ asMenu = false }) {
           Log in
         </Link>
         <Link to="/register" className="btn btn-primary btn-sm" onClick={closeDropdown}>
-          Signup
+          Sign up
         </Link>
       </>
     );

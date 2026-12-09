@@ -29,9 +29,13 @@ export default function NavBar() {
       <div className="navbar-end gap-2">
         {/*
             By default, we want to hide this on small screens because
-            it squishes the content together
+            it squishes the content together.
+
+            Both copies of the links are always in the DOM; CSS hides one.
+            The aria-labels name each copy for screen readers and let tests
+            pick one copy with within().
         */}
-        <div className="hidden md:flex items-center gap-2">
+        <div role="group" aria-label="Account" className="hidden md:flex items-center gap-2">
           <NavBarEndContents />
         </div>
         {/* By default, put the contents inside of a hamburger menu for small screens */}
@@ -53,6 +57,7 @@ export default function NavBar() {
           */}
           <ul
             tabIndex={-1}
+            aria-label="Account menu"
             className="dropdown-content menu bg-base-100 rounded-box z-10 w-52 p-2 shadow-sm"
           >
             <NavBarEndContents asMenu />

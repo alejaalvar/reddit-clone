@@ -58,7 +58,8 @@ describe('LoginPage', () => {
     await logIn();
 
     expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
-    expect(within(screen.getByRole('navigation')).getByText('u/max')).toBeInTheDocument();
+    // The nav has two copies of the account links (CSS shows one); check the inline row
+    expect(within(screen.getByRole('group', { name: 'Account' })).getByText('u/max')).toBeInTheDocument();
   });
 
   it('returns the person to the page that sent them to log in', async () => {
