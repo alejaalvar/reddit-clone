@@ -5,7 +5,7 @@
  */
 
 import { Link } from 'react-router';
-import { useAuth } from '../hooks/useAuth.jsx';
+import NavBarEndContents from './NavBarEndContents.jsx';
 
 /**
  * Logo on the left, linking home. On the right: Log in and Sign up for
@@ -15,30 +15,25 @@ import { useAuth } from '../hooks/useAuth.jsx';
  * empty, so a logged-in user never sees "Log in" flash on reload.
  */
 export default function NavBar() {
-  const { user, status, logout } = useAuth();
-
   return (
     <nav className="navbar bg-base-100 shadow-sm px-4">
       <div className="navbar-start">
-        <Link to="/" className="text-xl font-bold">reddit clone</Link>
+        <Link to="/" className="text-xl font-bold">
+          Reddit Clone
+        </Link>
       </div>
       <div className="navbar-end gap-2">
-        {status === 'authed' && (
-          <>
-            <Link to="/submit" className="btn btn-primary btn-sm">Create post</Link>
-            <span className="font-medium">{`u/${user.username}`}</span>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={logout}>
-              Log out
-            </button>
-          </>
-        )}
-        {status === 'guest' && (
-          <>
-            <Link to="/login" className="btn btn-ghost btn-sm">Log in</Link>
-            <Link to="/register" className="btn btn-primary btn-sm">Sign up</Link>
-          </>
-        )}
-        {/* status 'loading': nothing, on purpose */}
+        <div className="hidden md:flex items-center gap-2">
+          <NavBarEndContents />
+        </div>
+        <div className="dropdown dropdown-end md:hidden">
+          <div tabIndex={0} role="button" className="btn btn-ghost">
+            ☰
+          </div>
+          <ul className="dropdown-content menu">
+            <NavBarEndContents />
+          </ul>
+        </div>
       </div>
     </nav>
   );
