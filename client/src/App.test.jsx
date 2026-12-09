@@ -64,31 +64,47 @@ describe('App routes', () => {
 
   describe('nav bar', () => {
     const nav = () => within(screen.getByRole('navigation'));
+    // The nav renders the account links twice and CSS shows one of them:
+    // an inline row on md screens and up, and a dropdown menu below that.
+    // jsdom applies no CSS, so both are present; these pick one.
+    const inlineRow = () => within(nav().getByRole('group', { name: 'Account' }));
+    const dropdownMenu = () => within(nav().getByRole('list', { name: 'Account menu' }));
+    const layouts = [['inline row', inlineRow], ['dropdown menu', dropdownMenu]];
 
-    it('offers a guest links to log in and sign up', async () => {
+    it.each(layouts)('offers a guest links to log in and sign up in the %s', async (_, layout) => {
       renderWithProviders(<App />, { route: '/' });
 
-      expect(nav().getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
-      expect(nav().getByRole('link', { name: 'Sign up' })).toHaveAttribute('href', '/register');
+      expect(layout().getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
+      expect(layout().getByRole('link', { name: 'Sign up' })).toHaveAttribute('href', '/register');
     });
 
-    it('shows a logged-in user their name and a log out button instead', async () => {
+    it.each(layouts)('shows a logged-in user their name and a log out button instead in the %s', async (_, layout) => {
       logInAsMax();
       renderWithProviders(<App />, { route: '/' });
 
-      expect(await nav().findByText('u/max')).toBeInTheDocument();
-      expect(nav().getByRole('button', { name: 'Log out' })).toBeInTheDocument();
-      expect(nav().queryByRole('link', { name: 'Log in' })).not.toBeInTheDocument();
-      expect(nav().queryByRole('link', { name: 'Sign up' })).not.toBeInTheDocument();
+      expect(await layout().findByText('u/max')).toBeInTheDocument();
+      expect(layout().getByRole('button', { name: 'Log out' })).toBeInTheDocument();
+      expect(layout().getByRole('link', { name: 'Create post' })).toHaveAttribute('href', '/submit');
+      expect(layout().queryByRole('link', { name: 'Log in' })).not.toBeInTheDocument();
+      expect(layout().queryByRole('link', { name: 'Sign up' })).not.toBeInTheDocument();
     });
 
-    it('logs out: the guest links come back and the saved token is gone', async () => {
+    it('shows the username in the dropdown menu as a title, not a link', async () => {
       logInAsMax();
       renderWithProviders(<App />, { route: '/' });
 
-      await userEvent.click(await nav().findByRole('button', { name: 'Log out' }));
+      expect(await dropdownMenu().findByText('u/max')).toHaveClass('menu-title');
+      expect(dropdownMenu().queryByRole('link', { name: 'u/max' })).not.toBeInTheDocument();
+    });
 
-      expect(nav().getByRole('link', { name: 'Log in' })).toBeInTheDocument();
+    it.each(layouts)('logs out from the %s: the guest links come back and the saved token is gone', async (_, layout) => {
+      logInAsMax();
+      renderWithProviders(<App />, { route: '/' });
+
+      await userEvent.click(await layout().findByRole('button', { name: 'Log out' }));
+
+      expect(inlineRow().getByRole('link', { name: 'Log in' })).toBeInTheDocument();
+      expect(dropdownMenu().getByRole('link', { name: 'Log in' })).toBeInTheDocument();
       expect(nav().queryByText('u/max')).not.toBeInTheDocument();
       expect(localStorage.getItem('token')).toBeNull();
     });
@@ -106,7 +122,7 @@ describe('App routes', () => {
     it('has a logo that links to the home page', () => {
       renderWithProviders(<App />, { route: '/register' });
 
-      expect(nav().getByRole('link', { name: 'reddit clone' })).toHaveAttribute('href', '/');
+      expect(nav().getByRole('link', { name: 'Reddit Clone' })).toHaveAttribute('href', '/');
     });
   });
 });
