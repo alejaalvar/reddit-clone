@@ -13,6 +13,10 @@ import NavBarEndContents from './NavBarEndContents.jsx';
  *
  * While a saved token is still being checked the right side stays
  * empty, so a logged-in user never sees "Log in" flash on reload.
+ *
+ * On md screens and up the links sit inline. On small screens they move
+ * into a hamburger dropdown that uses daisyUI's menu component, with
+ * NavBarEndContents rendered in its asMenu mode.
  */
 export default function NavBar() {
   return (
@@ -43,8 +47,15 @@ export default function NavBar() {
           <div tabIndex={0} role="button" aria-label="Open menu" className="btn btn-ghost">
             ☰
           </div>
-          <ul className="dropdown-content menu">
-            <NavBarEndContents />
+          {/*
+              tabIndex={-1} lets the menu take focus (so clicking inside
+              it doesn't close the dropdown) without adding a tab stop
+          */}
+          <ul
+            tabIndex={-1}
+            className="dropdown-content menu bg-base-100 rounded-box z-10 w-52 p-2 shadow-sm"
+          >
+            <NavBarEndContents asMenu />
           </ul>
         </div>
       </div>
