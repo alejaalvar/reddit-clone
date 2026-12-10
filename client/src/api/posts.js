@@ -14,7 +14,29 @@ export async function getPosts({ community, sort, page }) {
   return res.data; // { posts, page, hasMore }
 }
 
+export async function getPost(id) {
+  const res = await client.get(`/posts/${encodeURIComponent(id)}`);
+  return res.data; // { post }
+}
+
 export async function createPost({ communityId, title, body }) {
   const res = await client.post('/posts', { communityId, title, body });
   return res.data; // { post }
+}
+
+export async function addComment(postId, body) {
+  const res = await client.post(
+    `/posts/${encodeURIComponent(postId)}/comments`,
+    { body },
+  );
+
+  return res.data;
+}
+
+export async function votePost(postId, value) {
+  const res = await client.post(`/posts/${encodeURIComponent(postId)}/vote`, {
+    value,
+  });
+
+  return res.data;
 }
