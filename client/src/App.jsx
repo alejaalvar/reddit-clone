@@ -15,6 +15,7 @@ import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import PostPage from './pages/PostPage.jsx';
 
 /**
  * Every route sits inside AppLayout, so every page gets the NavBar.
@@ -27,6 +28,7 @@ export default function App() {
       <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/r/:name" element={<CommunityPage />} />
+        <Route path="/r/:name/comments/:postId" element={<PostPage />} />
         <Route element={<GuestOnly />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<SignupPage />} />
